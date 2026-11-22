@@ -1,5 +1,14 @@
 # FC Clubs Companion - Marketing Website
 
+## Session Analysis privacy preparation — 22 November 2026
+
+The optional Session Analysis disclosure now names the actual squad-player
+display names and performance/history data sent through FC Clubs to OpenAI,
+the separate generation agreement, and saved-report versus diagnostic-input
+retention. This is local preparation on `codex/27.1.0-session-analysis`, not a
+public availability announcement or website deployment. See the
+[privacy preparation record](docs/SESSION_ANALYSIS_PRIVACY_2026_11_22.md).
+
 ## 27.0.6 announcement — 8 November 2026
 
 The owner authorized the **27.0.6 is live** announcement and website publication,

@@ -118,6 +118,29 @@ test('privacy policy states the real data scope without operational internals', 
     assert.match(privacyPolicy, /Send the in-app request before uninstalling/i);
 });
 
+test('Session Analysis discloses squad names, OpenAI agreement and separate input retention', async () => {
+    const privacyPolicy = await read('privacy.html');
+    const terms = await read('terms.html');
+    const analysis = privacyPolicy.match(/<h2 id="session-analysis">[\s\S]*?(?=<h2)/)?.[0];
+
+    assert.ok(analysis, 'Session Analysis has a directly linkable privacy section');
+    assert.match(analysis, /actual in-game player display names/);
+    assert.match(analysis, /including other players in your squad/);
+    assert.match(analysis, /Display names are not anonymized/);
+    assert.match(analysis, /Report-specific player references distinguish[\s\S]*different players who share a display name/);
+    assert.doesNotMatch(analysis, /EA player (?:keys|identifiers)|available player identifiers/);
+    assert.match(analysis, /separate agreement[\s\S]*through our backend to the OpenAI API/);
+    assert.match(analysis, /separate from Share Analytics and Crash Reporting/);
+    assert.match(analysis, /Fixed test reports do not send the input to OpenAI/);
+    assert.match(analysis, /Reopening a saved report does not make another OpenAI generation request/);
+    assert.match(analysis, /90-day retention period, separate from the saved report/);
+    assert.match(analysis, /Saved reports have no automatic expiry[\s\S]*after subscription cancellation/);
+    assert.match(analysis, /support@fcclubs\.app/);
+    assert.doesNotMatch(analysis, /anonymized data|never retain|never store|no personal data/i);
+    assert.match(terms, /href="\/privacy\.html#session-analysis"/);
+    assert.match(terms, /Where enabled, optional Session Analysis/);
+});
+
 test('marketing pages carry focused search and social metadata', async () => {
     for (const page of marketingPages) {
         const html = await read(page);
