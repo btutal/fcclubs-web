@@ -105,7 +105,8 @@ test('privacy policy states the real data scope without operational internals', 
     assert.match(privacyPolicy, /does not receive your payment card information/);
     assert.match(privacyPolicy, /Current Android builds do not request the Android Advertising ID/);
     assert.match(privacyPolicy, /iOS app does not request Apple’s Identifier for Advertisers/);
-    assert.match(privacyPolicy, /does not create a user account/);
+    assert.match(privacyPolicy, /does not require a separate login/);
+    assert.match(privacyPolicy, /verified platform-store ownership identifies your Plus report account/);
     assert.match(privacyPolicy, /Data sent by the app is encrypted in transit/);
 
     assert.match(privacyPolicy, /id="website-analytics"/);
@@ -116,6 +117,84 @@ test('privacy policy states the real data scope without operational internals', 
     assert.match(privacyPolicy, /mailto:support@fcclubs\.app/);
     assert.match(privacyPolicy, /not displayed in Settings/);
     assert.match(privacyPolicy, /Send the in-app request before uninstalling/i);
+});
+
+test('Session Analysis discloses one account agreement, squad names and separate input retention', async () => {
+    const privacyPolicy = await read('privacy.html');
+    const terms = await read('terms.html');
+    const analysis = privacyPolicy.match(/<h2 id="session-analysis">[\s\S]*?(?=<h2)/)?.[0];
+
+    assert.ok(analysis, 'Session Analysis has a directly linkable privacy section');
+    assert.match(analysis, /actual in-game player display names/);
+    assert.match(analysis, /including other players in your squad/);
+    assert.match(analysis, /Display names are not anonymized/);
+    assert.match(analysis, /Report-specific player references distinguish[\s\S]*different players who share a display name/);
+    assert.doesNotMatch(analysis, /EA player (?:keys|identifiers)|available player identifiers/);
+    assert.match(analysis, /one data-use agreement covering processing by FC Clubs and our AI service partner, OpenAI, through the OpenAI API/);
+    assert.match(analysis, /verified Plus account, the FC Clubs service environment[\s\S]*disclosure version/);
+    assert.match(analysis, /later reports and your authorized devices for that same account, service environment, and version/);
+    assert.match(analysis, /different account, service environment, or updated disclosure requires its own agreement/);
+    assert.match(analysis, /Purchasing or restoring access does not accept this agreement/);
+    assert.doesNotMatch(analysis, /AI generation requires a separate agreement/);
+    assert.match(analysis, /separate from Share Analytics and Crash Reporting/);
+    assert.match(analysis, /Fixed test reports do not send the input to OpenAI/);
+    assert.match(analysis, /Reopening a saved report is free, does not require a new agreement or active subscription, and does not make another OpenAI generation request/);
+    assert.match(analysis, /up to 90 days, separate from the saved report/);
+    assert.match(analysis, /Saved reports have no automatic expiry[\s\S]*after subscription cancellation/);
+    assert.match(analysis, /retains the original result for recovery[\s\S]*private copy for offline reading[\s\S]*iCloud Sync when enabled on iOS/);
+    assert.match(analysis, /support@fcclubs\.app/);
+    assert.doesNotMatch(analysis, /anonymized data|never retain|never store|no personal data/i);
+    assert.match(terms, /href="\/privacy\.html#session-analysis"/);
+    assert.match(terms, /Where enabled, optional Session Analysis/);
+});
+
+test('report deletion requires verified explicit support intent and distinguishes retained records and replicas', async () => {
+    const privacyPolicy = await read('privacy.html');
+    const deletion = privacyPolicy.match(/<h2 id="data-deletion">[\s\S]*?(?=<\/main>)/)?.[0];
+    const analysis = privacyPolicy.match(/<h2 id="session-analysis">[\s\S]*?(?=<h2)/)?.[0];
+
+    assert.ok(deletion, 'Deletion requests have a directly linkable section');
+    assert.match(analysis, /href="#data-deletion"/);
+    assert.match(deletion, /On iOS versions with Session Analysis deletion support/);
+    assert.match(deletion, /<strong>Include Session Analyses<\/strong>/);
+    assert.match(deletion, /server-held report bodies and diagnostic inputs/);
+    assert.match(deletion, /first verifies your existing report access/);
+    assert.match(deletion, /emailed account name or report ID alone does not establish ownership/);
+    assert.match(deletion, /Preparing an email deletes nothing/);
+    assert.match(deletion, /confirms the verified accounts and exact server-side scope before erasure/);
+    assert.match(deletion, /telemetry-only request does not automatically delete Session Analysis data/);
+    assert.match(deletion, /does not cancel Plus or reset usage and spending records/);
+    assert.match(deletion, /used complimentary report and original request and receipt metadata/);
+    assert.match(deletion, /used complimentary report does not become available again after erasure/);
+    assert.match(deletion, /one verified report account does not automatically cover other accounts/);
+    assert.match(deletion, /devices, in private iCloud history or in Google Drive backups/);
+    assert.match(deletion, /remain readable or return through another device, sync or backup restoration/);
+    assert.match(deletion, /confirmation of server erasure refers to active FC Clubs report storage/);
+    assert.match(deletion, /does not by itself confirm deletion[\s\S]*provider-managed backups/);
+    assert.doesNotMatch(deletion, /all (?:data|copies|accounts) (?:are|will be|is) (?:automatically |immediately )?deleted/i);
+    assert.doesNotMatch(deletion, /App Attest|HMAC|Durable Object|CSRF|SQL|API key|access token/i);
+});
+
+test('Plus terms separate monthly platform billing, saved access and one-time Pro Stats', async () => {
+    const terms = await read('terms.html');
+    const purchases = terms.match(/<h2>3\. Purchases and Subscriptions<\/h2>[\s\S]*?(?=<h2)/)?.[0];
+
+    assert.ok(purchases, 'Monthly Plus has an explicit purchase and subscription section');
+    assert.match(purchases, /On iOS, Apple’s App Store processes purchases and manages billing; on Android, Google Play does so/);
+    assert.match(purchases, /store shows the price and billing period before you confirm/);
+    assert.match(purchases, /same platform’s store account/);
+    assert.match(purchases, /App Store purchase does not grant Google Play access, or vice versa/);
+    assert.match(purchases, /Where offered, FC Clubs Plus is a personal monthly subscription[\s\S]*across your clubs, without a monthly session count limit/);
+    assert.match(purchases, /renews automatically each month until cancelled through the store that bills you/);
+    assert.match(purchases, /href="https:\/\/support\.apple\.com\/en-us\/118428"/);
+    assert.match(purchases, /Google Play subscription, where offered,[\s\S]*href="https:\/\/support\.google\.com\/googleplay\/answer\/7018481\?hl=en"/);
+    assert.match(purchases, /Deleting the app does not cancel a subscription/);
+    assert.match(purchases, /access to new analyses and exports follows the paid period and entitlement recorded by that store/);
+    assert.match(purchases, /Previously saved analyses remain available after your subscription ends[\s\S]*Reopening them is free/);
+    assert.match(purchases, /Cancelling Plus does not automatically delete saved analyses/);
+    assert.match(purchases, /Pro Stats is a separate one-time purchase, not included in the Plus subscription/);
+    assert.match(purchases, /game-edition and club-slot access rules still apply/);
+    assert.doesNotMatch(purchases, /(?:€|EUR|USD|\$|₺)\s*\d|no refunds|non-refundable|tax (?:rate|included)|Plus is available on Android/i);
 });
 
 test('marketing pages carry focused search and social metadata', async () => {
