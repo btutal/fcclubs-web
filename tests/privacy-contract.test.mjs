@@ -148,6 +148,25 @@ test('Session Analysis discloses one account agreement, squad names and separate
     assert.match(terms, /Where enabled, optional Session Analysis/);
 });
 
+test('notification choices distinguish a single report destination from optional announcement enrollment', async () => {
+    const policy = await read('privacy.html');
+    const terms = await read('terms.html');
+    const section = policy.match(/<h2 id="notifications">[\s\S]*?(?=<h2)/)?.[0];
+    assert.ok(section, 'Notification choices have a directly linkable section');
+    assert.match(terms, /href="\/privacy\.html#notifications"/);
+    assert.match(section, /Settings &gt; Preferences &gt; Notifications/);
+    assert.match(section, /Apple Push Notification service/);
+    assert.match(section, /Session Analysis ready[\s\S]*requesting device[\s\S]*saved/);
+    assert.match(section, /only for that request/);
+    assert.match(section, /does not include report text, club names or player names/);
+    assert.match(section, /Announcements[\s\S]*off by default[\s\S]*separately/);
+    assert.match(section, /TestFlight[\s\S]*App Store/);
+    assert.match(section, /encrypted[\s\S]*same app installation ID[\s\S]*30 days/);
+    assert.match(section, /turn off Announcements[\s\S]*offline/i);
+    assert.match(section, /90 days[\s\S]*whether you open/);
+    assert.match(section, /href="#data-deletion"/);
+});
+
 test('report deletion requires verified explicit support intent and distinguishes retained records and replicas', async () => {
     const privacyPolicy = await read('privacy.html');
     const deletion = privacyPolicy.match(/<h2 id="data-deletion">[\s\S]*?(?=<\/main>)/)?.[0];
@@ -157,6 +176,8 @@ test('report deletion requires verified explicit support intent and distinguishe
     assert.match(analysis, /href="#data-deletion"/);
     assert.match(deletion, /On iOS versions with Session Analysis deletion support/);
     assert.match(deletion, /<strong>Include Session Analyses<\/strong>/);
+    assert.match(deletion, /delete installation data includes announcement registrations and delivery records/);
+    assert.match(deletion, /Turn off <a href="#notifications">Announcements<\/a> before requesting deletion/);
     assert.match(deletion, /server-held report bodies and diagnostic inputs/);
     assert.match(deletion, /first verifies your existing report access/);
     assert.match(deletion, /emailed account name or report ID alone does not establish ownership/);
