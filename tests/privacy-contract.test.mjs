@@ -133,8 +133,8 @@ test('Session Analysis discloses one account agreement, squad names and separate
     assert.match(analysis, /one data-use agreement covering processing by FC Clubs and our AI service partner, OpenAI, through the OpenAI API/);
     assert.match(analysis, /verified Plus account, the FC Clubs service environment[\s\S]*disclosure version/);
     assert.match(analysis, /later reports and your authorized devices for that same account, service environment, and version/);
-    assert.match(analysis, /different account, service environment, or updated disclosure requires its own agreement/);
-    assert.match(analysis, /Purchasing or restoring access does not accept this agreement/);
+    assert.match(analysis, /different account, service environment, or updated disclosure requires its own agreement/i);
+    assert.match(analysis, /A store purchase or restore alone does not count as your agreement/);
     assert.doesNotMatch(analysis, /AI generation requires a separate agreement/);
     assert.match(analysis, /separate from Share Analytics and Crash Reporting/);
     assert.match(analysis, /Fixed test reports do not send the input to OpenAI/);
@@ -146,6 +146,23 @@ test('Session Analysis discloses one account agreement, squad names and separate
     assert.doesNotMatch(analysis, /anonymized data|never retain|never store|no personal data/i);
     assert.match(terms, /href="\/privacy\.html#session-analysis"/);
     assert.match(terms, /Where enabled, optional Session Analysis/);
+});
+
+test('free analysis access and Export consent stay distinct from a new report request', async () => {
+    const privacy = await read('privacy.html');
+    const terms = await read('terms.html');
+    const analysis = privacy.match(/<h2 id="session-analysis">[\s\S]*?(?=<h2)/)?.[0];
+    const purchases = terms.match(/<h2>3\. Purchases and Subscriptions<\/h2>[\s\S]*?(?=<h2)/)?.[0];
+
+    assert.match(analysis, /same agreement applies to a free analysis if you’re eligible/);
+    assert.match(analysis, /join FC Clubs Plus through <strong>Export Session Data<\/strong>.*before checkout unless you’ve already accepted it/);
+    assert.match(analysis, /Joining through Export or exporting a file does not request an analysis or send match data to OpenAI/);
+    assert.match(analysis, /Existing Plus members can export a file on their device without agreeing to AI analysis/);
+    assert.match(purchases, /Where offered on iPhone and iPad, eligible customers can try one Session Analysis free without subscribing/);
+    for (const section of [analysis, purchases]) {
+        assert.match(section, /may lose access to your free analysis if you reinstall the app or change devices/);
+        assert.match(section, /reinstalling does not give the same verified App Store account another free analysis/i);
+    }
 });
 
 test('first-generation notification consent covers both uses with independent controls on each device', async () => {
