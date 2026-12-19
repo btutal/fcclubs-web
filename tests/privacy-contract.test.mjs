@@ -148,7 +148,7 @@ test('Session Analysis discloses one account agreement, squad names and separate
     assert.match(terms, /Where enabled, optional Session Analysis/);
 });
 
-test('notification choices distinguish a single report destination from optional announcement enrollment', async () => {
+test('first-generation notification consent covers both uses with independent controls on each device', async () => {
     const policy = await read('privacy.html');
     const terms = await read('terms.html');
     const section = policy.match(/<h2 id="notifications">[\s\S]*?(?=<h2)/)?.[0];
@@ -159,7 +159,11 @@ test('notification choices distinguish a single report destination from optional
     assert.match(section, /Session Analysis ready[\s\S]*requesting device[\s\S]*saved/);
     assert.match(section, /only for that request/);
     assert.match(section, /does not include report text, club names or player names/);
-    assert.match(section, /Announcements[\s\S]*off by default[\s\S]*separately/);
+    assert.match(section, /Notify me[\s\S]*allowing notifications in iOS turns on both report alerts and occasional release announcements on this device/);
+    assert.match(section, /Not now[\s\S]*continue without either/);
+    assert.match(section, /turn each type on or off independently/);
+    assert.match(section, /report alerts only[\s\S]*updating the app keeps announcements off/);
+    assert.doesNotMatch(section, /opt in separately|report alerts and earlier test preferences never enroll/i);
     assert.match(section, /TestFlight[\s\S]*App Store/);
     assert.match(section, /encrypted[\s\S]*same app installation ID[\s\S]*30 days/);
     assert.match(section, /turn off Announcements[\s\S]*offline/i);
