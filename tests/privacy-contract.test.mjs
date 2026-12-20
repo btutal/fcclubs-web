@@ -98,7 +98,8 @@ test('privacy policy states the real data scope without operational internals', 
     assert.match(privacyPolicy, /Berkay Ogulcan Tutal/);
     assert.match(privacyPolicy, /do not sell personal data/);
     assert.match(privacyPolicy, /do not use personal data for advertising or tracking/);
-    assert.match(privacyPolicy, /These features are off until you enable/);
+    assert.match(privacyPolicy, /Sharing analytics and sending crash reports are off by default/);
+    assert.match(privacyPolicy, /Share Analytics<\/strong> and <strong>Crash Reporting<\/strong> separately/);
     assert.match(privacyPolicy, /selected club, in-game player name, match context/);
     assert.match(privacyPolicy, /broad region from a masked IP address/);
     assert.match(privacyPolicy, /does not request GPS or precise location/);
@@ -128,7 +129,9 @@ test('Session Analysis discloses one account agreement, squad names and separate
     assert.match(analysis, /actual in-game player display names/);
     assert.match(analysis, /including other players in your squad/);
     assert.match(analysis, /Display names are not anonymized/);
-    assert.match(analysis, /Report-specific player references distinguish[\s\S]*different players who share a display name/);
+    assert.match(analysis, /previous results against the same opponent/);
+    assert.match(analysis, /share a display name.*player’s EA ID, club, platform and game edition.*stays the same across reports/);
+    assert.match(analysis, /Before sending the data to OpenAI, we replace these references and match IDs with temporary labels for that request and remove the numeric club ID/);
     assert.doesNotMatch(analysis, /EA player (?:keys|identifiers)|available player identifiers/);
     assert.match(analysis, /one data-use agreement covering processing by FC Clubs and our AI service partner, OpenAI, through the OpenAI API/);
     assert.match(analysis, /verified Plus account, the FC Clubs service environment[\s\S]*disclosure version/);
@@ -163,6 +166,31 @@ test('free analysis access and Export consent stay distinct from a new report re
         assert.match(section, /may lose access to your free analysis if you reinstall the app or change devices/);
         assert.match(section, /reinstalling does not give the same verified App Store account another free analysis/i);
     }
+});
+
+test('export, device access and support explain which identifiers each recipient sees', async () => {
+    const policy = await read('privacy.html');
+    const analysis = policy.match(/<h2 id="session-analysis">[\s\S]*?(?=<h2)/)?.[0];
+    assert.match(analysis, /JSON and Players CSV files include in-game names and EA player IDs/);
+    assert.match(analysis, /session’s page.*matching session history and verified access to the report/);
+    assert.match(analysis, /App Store records and a device verification ID/);
+    assert.match(analysis, /private key stays on your device.*FC Clubs stores the matching public key/);
+    assert.match(analysis, /restore access to saved reports by verifying your previous Plus purchase.*after your subscription ends/);
+    assert.match(analysis, /Report harmful content.*Open Email.*editable draft/);
+    assert.match(analysis, /report reference so support can find and review that analysis.*remove the reference/);
+    assert.match(analysis, /leaves out the analysis text and player names.*only if you send it/);
+});
+
+test('iOS crash reporting explains queued uploads, opt-out timing and optional Analytics context', async () => {
+    const policy = await read('privacy.html');
+    const section = policy.match(/<h2 id="app-analytics">[\s\S]*?(?=<h2)/)?.[0];
+    assert.match(section, /installation IDs from Firebase and Crashlytics/);
+    assert.match(section, /If you also enable Share Analytics, crash reports may include recent actions/);
+    assert.match(section, /On iPhone and iPad.*take full effect the next time you launch the app/);
+    assert.match(section, /turn sharing on.*may send reports still waiting on your device/);
+    assert.match(section, /turn sharing off.*asks Crashlytics to delete unsent reports.*upload already underway may still finish/);
+    assert.match(policy, /href="#app-analytics"/);
+    assert.doesNotMatch(policy, /Disabling a feature stops new related submissions/);
 });
 
 test('first-generation notification consent covers both uses with independent controls on each device', async () => {
