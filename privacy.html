@@ -40,11 +40,26 @@
       <h2 id="session-analysis">Optional Session Analysis</h2>
       <p>Where Session Analysis is enabled, you can request a report about a completed session. Before your first report, the app asks for one data-use agreement covering processing by FC Clubs and our AI service partner, OpenAI, through the OpenAI API. The same agreement applies to a free analysis if you’re eligible.</p>
       <p>Acceptance is recorded for your verified Plus account, the FC Clubs service environment you connect to, and the disclosure version. It covers later reports and your authorized devices for that same account, service environment, and version. A different account, service environment, or updated disclosure requires its own agreement. A store purchase or restore alone does not count as your agreement. This choice is separate from Share Analytics and Crash Reporting.</p>
+
+      <h3>Exporting your session</h3>
       <p>If you join FC Clubs Plus through <strong>Export Session Data</strong>, the app asks for this agreement before checkout unless you’ve already accepted it. Joining through Export or exporting a file does not request an analysis or send match data to OpenAI. Existing Plus members can export a file on their device without agreeing to AI analysis.</p>
-      <p>The analysis input includes club and opponent information, match results and performance statistics, and available team and player comparisons from your saved history. It includes actual in-game player display names, including other players in your squad. Display names are not anonymized before this processing. Report-specific player references distinguish the statistics of different players who share a display name.</p>
+      <p>On iPhone and iPad, the JSON and Players CSV files include in-game names and EA player IDs. Anyone you share these files with can see those details.</p>
+
+      <h3>What goes into an analysis</h3>
+      <p>The analysis input includes club and opponent information, match results and performance statistics, and available team and player comparisons from your saved history. These comparisons can include previous results against the same opponent. We send actual in-game player display names, including other players in your squad. Display names are not anonymized before this processing.</p>
+      <p>FC Clubs saves a reference with each player’s notes to tell players apart when they share a display name. The app creates it from the player’s EA ID, club, platform and game edition. The reference stays the same across reports for that combination. Before sending the data to OpenAI, we replace these references and match IDs with temporary labels for that request and remove the numeric club ID.</p>
       <p>FC Clubs processes this data to prepare, generate, save, and reopen the report. When you request AI generation after accepting the agreement, OpenAI processes the analysis input to generate it. Fixed test reports do not send the input to OpenAI. Reopening a saved report is free, does not require a new agreement or active subscription, and does not make another OpenAI generation request.</p>
-      <p>Full report input retained by FC Clubs for diagnostics is kept for up to 90 days, separate from the saved report. Saved reports have no automatic expiry and remain available after subscription cancellation. FC Clubs retains the original result for recovery; the app keeps a private copy for offline reading and can sync that copy through your existing iCloud Sync when enabled on iOS. Purchase, access, usage, and cost records may be retained separately to operate the service, provide recovery, and meet applicable obligations. Service providers’ retention is separate from FC Clubs’ diagnostic-input period.</p>
+
+      <h3>Saved reports and access</h3>
+      <p>Saved reports have no automatic expiry and remain available after subscription cancellation. To see a report on a session’s page, your device needs matching session history and verified access to the report. FC Clubs retains the original result for recovery. The app keeps a private copy for offline reading and can sync that copy through your existing iCloud Sync when enabled on iOS.</p>
+      <p>On iPhone and iPad, we use App Store records and a device verification ID to check your access. Your private key stays on your device. FC Clubs stores the matching public key to recognize authorized devices. If you change devices, you can restore access to saved reports by verifying your previous Plus purchase, even after your subscription ends.</p>
       <p>You may lose access to your free analysis if you reinstall the app or change devices. We record when you use the offer. Reinstalling does not give the same verified App Store account another free analysis.</p>
+
+      <h3>How long we keep troubleshooting data</h3>
+      <p>To troubleshoot problems, we keep a copy of the full analysis input for up to 90 days, separate from the saved report. Purchase, access, usage, and cost records may be retained separately to operate the service, provide recovery, and meet applicable obligations. Service providers have their own retention periods.</p>
+
+      <h3>Getting help with a report</h3>
+      <p>On iPhone and iPad, choosing <strong>Report harmful content</strong> and then <strong>Open Email</strong> prepares an editable draft. When available, the draft includes a report reference so support can find and review that analysis. You can remove the reference. The app leaves out the analysis text and player names. Support receives your message only if you send it.</p>
       <p>You can decline to generate a report and continue using the app’s other available features. For questions about a name or other data included in a report, contact <a href="mailto:support@fcclubs.app?subject=FC%20Clubs%20Session%20Analysis%20privacy">support@fcclubs.app</a>. To request deletion of report content and diagnostic input held by FC Clubs, use the verified support request described in <a href="#data-deletion">Data Deletion Requests</a> below. This is separate from deleting optional analytics and telemetry.</p>
 
       <h2 id="notifications">Optional Notifications on iPhone and iPad</h2>
@@ -61,12 +76,13 @@
       <p>When you turn off Announcements, we remove the address when the server confirms the change. If you’re offline, reopen the app when connected to sync your choice. We keep a limited record of the opt-out for up to 30 days to prevent older requests from restoring it.</p>
       <p>We keep announcement delivery status by installation and release for up to 90 days to prevent duplicates and count delivery attempts. We do not track whether you open announcements. <a href="#data-deletion">Installation data deletion</a> also covers registration and delivery records.</p>
 
-      <h2>Optional Analytics, Telemetry, and Crash Reports</h2>
-      <p>These features are off until you enable <strong>Share Analytics</strong> or <strong>Crash Reporting</strong> in the app.</p>
+      <h2 id="app-analytics">Optional Analytics, Telemetry, and Crash Reports</h2>
+      <p>Sharing analytics and sending crash reports are off by default. You can turn on <strong>Share Analytics</strong> and <strong>Crash Reporting</strong> separately in the app.</p>
       <ul>
-        <li><strong>Share Analytics:</strong> Firebase Analytics and FC Clubs telemetry may process app and device versions, language or region settings, selected preferences, random app-specific identifiers, feature use, purchase or entitlement state, selected club, in-game player name, match context, and sync outcomes or timing.</li>
-        <li><strong>Crash Reporting:</strong> Firebase Crashlytics may process crash traces, diagnostics, device and operating-system details, app state, and a random installation identifier.</li>
+        <li>With <strong>Share Analytics</strong> on, Firebase Analytics and FC Clubs telemetry may process app and device versions, language or region settings, selected preferences, random app-specific identifiers, feature use, purchase or entitlement state, selected club, in-game player name, match context, and sync outcomes or timing.</li>
+        <li>With <strong>Crash Reporting</strong> on, Firebase Crashlytics may process crash details, the state of the app, device and operating system information, and installation IDs from Firebase and Crashlytics. If you also enable Share Analytics, crash reports may include recent actions in the app that led up to the crash.</li>
       </ul>
+      <p>On iPhone and iPad, changes to Crash Reporting take full effect the next time you launch the app. Crashlytics can keep reports on your device while sharing is off. If you turn sharing on, it may send reports still waiting on your device. When you turn sharing off, the app asks Crashlytics to delete unsent reports. An upload already underway may still finish.</p>
       <p>Firebase Analytics may derive a broad region from a masked IP address. FC Clubs does not request GPS or precise location for analytics.</p>
       <p>Current Android builds do not request the Android Advertising ID (AAID), and the iOS app does not request Apple’s Identifier for Advertisers (IDFA). Some older Android builds may still contain an SDK-contributed AAID permission; when Share Analytics was enabled, Firebase Analytics may have used it for measurement. FC Clubs has never used AAID or IDFA to serve ads.</p>
 
@@ -86,7 +102,7 @@
       <p>FC Clubs uses Apple and Google for platform services and purchases, EA Sports services for club and match information, Firebase for configuration and optional analytics or crash reporting, Cloudflare and other operational providers for telemetry, report storage and reliability support, and OpenAI for optional AI Session Analysis. They may process only the information needed to provide those services and may not use FC Clubs data for their own advertising or tracking. Data sent by the app is encrypted in transit.</p>
 
       <h2>Your Choices and Retention</h2>
-      <p>You can disable Share Analytics or Crash Reporting at any time in app settings, disconnect optional Google Drive backup on Android, and change the website analytics choice above. Disabling a feature stops new related submissions.</p>
+      <p>You can disable Share Analytics or Crash Reporting at any time in app settings, disconnect optional Google Drive backup on Android, and change the website analytics choice above. See <a href="#app-analytics">how Crash Reporting changes take effect</a>.</p>
       <p>FC Clubs retains analytics, crash reports, purchase records, and telemetry only for as long as reasonably needed to operate, secure, support, and improve the app or meet applicable obligations. Service providers may apply their own retention schedules.</p>
 
       <h2 id="data-deletion">Data Deletion Requests</h2>
