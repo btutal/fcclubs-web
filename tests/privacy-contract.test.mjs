@@ -142,9 +142,9 @@ test('Session Analysis discloses one account agreement, squad names and separate
     assert.match(analysis, /separate from Share Analytics and Crash Reporting/);
     assert.match(analysis, /Fixed test reports do not send the input to OpenAI/);
     assert.match(analysis, /Reopening a saved report is free, does not require a new agreement or active subscription, and does not make another OpenAI generation request/);
-    assert.match(analysis, /up to 90 days, separate from the saved report/);
-    assert.match(analysis, /Saved reports have no automatic expiry[\s\S]*after subscription cancellation/);
-    assert.match(analysis, /retains the original result for recovery[\s\S]*private copy for offline reading[\s\S]*iCloud Sync when enabled on iOS/);
+    assert.match(analysis, /full analysis input and the request sent to our AI partner for up to 90 days from when FC Clubs first accepts the analysis request/);
+    assert.match(analysis, /Saved copies have no automatic expiry and remain readable after your subscription ends/);
+    assert.match(analysis, /private copy for offline reading[\s\S]*optional iCloud Sync/);
     assert.match(analysis, /support@fcclubs\.app/);
     assert.doesNotMatch(analysis, /anonymized data|never retain|never store|no personal data/i);
     assert.match(terms, /href="\/privacy\.html#session-analysis"/);
@@ -175,10 +175,11 @@ test('export, device access and support explain which identifiers each recipient
     assert.match(analysis, /session’s page.*matching session history and verified access to the report/);
     assert.match(analysis, /App Store records and a device verification ID/);
     assert.match(analysis, /private key stays on your device.*FC Clubs stores the matching public key/);
-    assert.match(analysis, /restore access to saved reports by verifying your previous Plus purchase.*after your subscription ends/);
+    assert.match(analysis, /Restoring Plus verifies your purchase.*cannot replace a missing copy once delivery ends or restore missing session history/);
     assert.match(analysis, /Report harmful content.*Open Email.*editable draft/);
-    assert.match(analysis, /report reference so support can find and review that analysis.*remove the reference/);
-    assert.match(analysis, /leaves out the analysis text and player names.*only if you send it/);
+    assert.match(analysis, /draft includes a report reference.*remove the reference.*short excerpt of your choice/);
+    assert.match(analysis, /once the review copy expires.*reference can identify only records.*delivery status/);
+    assert.match(analysis, /leaves out the analysis text and player names[\s\S]*only if you send it.*email address and any reference or excerpt/);
 });
 
 test('iOS crash reporting explains queued uploads, opt-out timing and optional Analytics context', async () => {
@@ -203,6 +204,7 @@ test('first-generation notification consent covers both uses with independent co
     assert.match(section, /Apple Push Notification service/);
     assert.match(section, /Session Analysis ready[\s\S]*requesting device[\s\S]*saved/);
     assert.match(section, /only for that request/);
+    assert.match(section, /alert does not mean your device has downloaded it/);
     assert.match(section, /does not include report text, club names or player names/);
     assert.match(section, /Notify me[\s\S]*allowing notifications in iOS turns on both report alerts and occasional release announcements on this device/);
     assert.match(section, /Not now[\s\S]*continue without either/);
@@ -227,7 +229,7 @@ test('report deletion requires verified explicit support intent and distinguishe
     assert.match(deletion, /<strong>Include Session Analyses<\/strong>/);
     assert.match(deletion, /delete installation data includes announcement registrations and delivery records/);
     assert.match(deletion, /Turn off <a href="#notifications">Announcements<\/a> before requesting deletion/);
-    assert.match(deletion, /server-held report bodies and diagnostic inputs/);
+    assert.match(deletion, /server-held report bodies and diagnostic inputs.*remaining download and review copies, even if delivery has ended/);
     assert.match(deletion, /first verifies your existing report access/);
     assert.match(deletion, /emailed account name or report ID alone does not establish ownership/);
     assert.match(deletion, /Preparing an email deletes nothing/);
@@ -260,11 +262,47 @@ test('Plus terms separate monthly platform billing, saved access and one-time Pr
     assert.match(purchases, /Google Play subscription, where offered,[\s\S]*href="https:\/\/support\.google\.com\/googleplay\/answer\/7018481\?hl=en"/);
     assert.match(purchases, /Deleting the app does not cancel a subscription/);
     assert.match(purchases, /access to new analyses and exports follows the paid period and entitlement recorded by that store/);
-    assert.match(purchases, /Previously saved analyses remain available after your subscription ends[\s\S]*Reopening them is free/);
+    assert.match(purchases, /reopen copies saved on your device offline for free after your subscription ends/);
     assert.match(purchases, /Cancelling Plus does not automatically delete saved analyses/);
     assert.match(purchases, /Pro Stats is a separate one-time purchase, not included in the Plus subscription/);
     assert.match(purchases, /game-edition and club-slot access rules still apply/);
     assert.doesNotMatch(purchases, /(?:€|EUR|USD|\$|₺)\s*\d|no refunds|non-refundable|tax (?:rate|included)|Plus is available on Android/i);
+});
+
+test('limited delivery requires advance notice and preserves earlier recovery promises', async () => {
+    for (const page of ['privacy.html', 'terms.html']) {
+        const html = await read(page);
+        const section = html.match(/<h3 id="report-delivery">[\s\S]*?(?=<h3|<h2)/)?.[0];
+        assert.ok(section, page);
+        assert.match(section, /applies only to new analyses when the app shows it before generation.*both free and paid analyses/);
+        assert.match(section, /first confirmation.*app saved.*seven days after FC Clubs saves the completed report, whichever comes first/);
+        assert.match(section, /retry the same download.*(?:does not restart the clock|does not extend the deadline)/);
+        assert.match(section, /reports created without this notice.*retains the original result for recovery.*seven-day limit does not apply to them/);
+        assert.match(section, /restore access to these reports by verifying your previous Plus purchase, even after your subscription ends/);
+        assert.match(section, /href="#regional-availability"/);
+        assert.match(html, /matching session history and verified access/);
+        assert.match(html, /(?:won’t|don’t) automatically generate a replacement/);
+    }
+});
+
+test('the first verified device save, iCloud sync and private review have separate consequences', async () => {
+    const policy = await read('privacy.html');
+    const terms = await read('terms.html');
+    assert.match(policy, /read the copy.*account and session before confirming/);
+    assert.match(policy, /Opening a screen or receiving an alert does not confirm a save/);
+    assert.match(policy, /A local save does not confirm that iCloud has a copy.*lose the only copy/);
+    assert.match(policy, /report and session history can reach another device at different times/);
+    assert.match(policy, /iCloud Sync is on by default.*setting can sync across your devices/);
+    assert.match(policy, /Restart the app on each device to apply changes.*Turning it off leaves copies already in iCloud/);
+    assert.match(policy, /separate copy of the report for quality checks and audits for up to 90 days from the time we save the completed report/);
+    assert.match(policy, /Only authorized staff.*cannot be used to restore or download a report/);
+    assert.match(policy, /record when they open it using a staff reference.*remove this access history with the copy/);
+    assert.match(policy, /Retrying does not extend either review period/);
+    assert.match(policy, /report reference, completion time, delivery status and any save confirmation time/);
+    assert.match(policy, /purchase uses your App Store account.*Syncing reports uses your iCloud account/);
+    assert.match(terms, /retry the same download.*without another charge or AI request/);
+    assert.match(terms, /restoring Plus cannot bring it back once delivery ends/);
+    assert.match(terms, /href="\/privacy\.html#report-delivery"/);
 });
 
 test('regional checks explain how access is decided and which features remain available', async () => {
@@ -284,7 +322,14 @@ test('regional checks explain how access is decided and which features remain av
     assert.match(access, /New Plus subscriptions and new analyses, including the free analysis/);
     assert.match(access, /travel.*unsupported area.*can’t confirm/);
     assert.match(access, /does not cancel your subscription or use up your free analysis/);
-    assert.match(access, /free app, open saved reports and restore eligible purchases/);
+    assert.match(access, /free app, open reports already saved on your device and restore eligible purchases/);
+    assert.match(access, /Regional restrictions do not extend the delivery deadline/);
+    for (const section of [check, access]) {
+        assert.match(section, /In mainland China, you can’t start a Plus subscription or generate a new analysis/);
+        assert.match(section, /send report text to your device only when we can confirm your connection is outside mainland China/);
+        assert.match(section, /applies to pending results and older reports too/);
+    }
+    assert.match(check, /still read reports already saved on your device/);
     assert.match(access, /Active Plus members can still export session data/);
 });
 
