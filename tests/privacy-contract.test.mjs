@@ -239,6 +239,27 @@ test('Plus terms separate monthly platform billing, saved access and one-time Pr
     assert.doesNotMatch(purchases, /(?:€|EUR|USD|\$|₺)\s*\d|no refunds|non-refundable|tax (?:rate|included)|Plus is available on Android/i);
 });
 
+test('regional checks explain how access is decided and which features remain available', async () => {
+    const policy = await read('privacy.html');
+    const terms = await read('terms.html');
+    const check = policy.match(/<h2 id="regional-availability">[\s\S]*?(?=<h2)/)?.[0];
+    const access = terms.match(/<h3 id="regional-availability">[\s\S]*?(?=<h2)/)?.[0];
+
+    assert.ok(check && access, 'Both pages have a regional availability anchor');
+    assert.match(check, /Cloudflare.*IP address.*Ukraine.*approximate region/);
+    assert.match(check, /App Store region.*verified Apple transaction/);
+    assert.match(check, /Share Analytics turned off/);
+    assert.match(check, /don’t use your device’s GPS or request location permission/);
+    assert.match(check, /availability check does not store the country or region codes estimated from your connection/);
+    assert.match(check, /href="\/terms\.html#regional-availability"/);
+    assert.match(access, /href="\/privacy\.html#regional-availability"/);
+    assert.match(access, /New Plus subscriptions and new analyses, including the free analysis/);
+    assert.match(access, /travel.*unsupported area.*can’t confirm/);
+    assert.match(access, /does not cancel your subscription or use up your free analysis/);
+    assert.match(access, /free app, open saved reports and restore eligible purchases/);
+    assert.match(access, /Active Plus members can still export session data/);
+});
+
 test('marketing pages carry focused search and social metadata', async () => {
     for (const page of marketingPages) {
         const html = await read(page);
