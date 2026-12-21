@@ -3,7 +3,9 @@
 ## Session Analysis privacy and Plus terms — 21 December 2026
 
 The [privacy policy](privacy.html#session-analysis) and [terms](terms.html)
-describe the updated data-use agreement for new free and paid reports.
+describe the choice before each free or paid analysis on iPhone and iPad.
+The service keeps an account record for the disclosure version. Export
+checkout and file exports are independent of the analysis agreement.
 FC Clubs receives in-game names, sends temporarily labeled data to OpenAI,
 and restores names in the report. Earlier requests could contain names.
 The disclosures cover model improvement and training, the possibility of

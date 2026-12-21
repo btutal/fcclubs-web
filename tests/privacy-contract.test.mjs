@@ -120,7 +120,7 @@ test('privacy policy states the real data scope without operational internals', 
     assert.match(privacyPolicy, /Send the in-app request before uninstalling/i);
 });
 
-test('Session Analysis discloses one account agreement, squad names and separate input retention', async () => {
+test('Session Analysis distinguishes each new choice from the agreement record, names and input retention', async () => {
     const privacyPolicy = await read('privacy.html');
     const terms = await read('terms.html');
     const analysis = privacyPolicy.match(/<h2 id="session-analysis">[\s\S]*?(?=<h2)/)?.[0];
@@ -131,12 +131,15 @@ test('Session Analysis discloses one account agreement, squad names and separate
     assert.match(analysis, /share a display name.*player’s EA ID, club, platform and game edition.*stays the same across reports/);
     assert.match(analysis, /replace player references and match IDs with labels and remove the numeric club ID/);
     assert.doesNotMatch(analysis, /EA player (?:keys|identifiers)|available player identifiers/);
-    assert.match(analysis, /one data-use agreement covering processing by FC Clubs and our AI service partner, OpenAI, through the OpenAI API/);
-    assert.match(analysis, /verified Plus account, the FC Clubs service environment[\s\S]*disclosure version/);
-    assert.match(analysis, /later reports and your authorized devices for that same account, service environment, and version/);
-    assert.match(analysis, /ask again before generating a new report.*switch accounts or service environments.*agreed to an earlier version of this disclosure/);
+    assert.match(analysis, /agree before each new analysis, whether it’s free or part of Plus/);
+    assert.match(analysis, /Choose <strong>Not Now<\/strong>.*without starting that analysis/);
+    assert.match(analysis, /agree and subscribe from Session Analysis.*can start the selected analysis/);
+    assert.match(analysis, /records which version of this disclosure you accept.*when you first accept it for your verified account/);
+    assert.match(analysis, /Each service environment keeps its own record/);
+    assert.match(analysis, /still asks for your choice before the next analysis.*earlier version/);
+    assert.match(analysis, /Declining a new analysis doesn’t undo earlier requests/);
+    assert.doesNotMatch(analysis, /one data-use agreement|covers later reports|agree once|before checkout unless/i);
     assert.match(analysis, /A store purchase or restore alone does not count as your agreement/);
-    assert.doesNotMatch(analysis, /AI generation requires a separate agreement/);
     assert.match(analysis, /separate from Share Analytics and Crash Reporting/);
     assert.match(analysis, /Fixed test reports do not send the input to OpenAI/);
     assert.match(analysis, /Reopening a saved report is free, does not require a new agreement or active subscription, and does not make another OpenAI generation request/);
@@ -171,7 +174,7 @@ test('Session Analysis distinguishes temporary labels, report names and optional
     assert.match(policy, /OpenAI for optional Session Analysis and <a href="#openai">model improvement/);
     assert.match(policy, /does not by itself confirm deletion of data already shared with OpenAI/);
     assert.doesNotMatch(policy, /They may process only the information needed to provide those services|Display names are not anonymized before this processing/);
-    assert.match(service, /accept the current data-use agreement/);
+    assert.match(service, /agree or choose <strong>Not Now<\/strong> before each new analysis, including a free one/);
 });
 
 test('free analysis access and Export consent stay distinct from a new report request', async () => {
@@ -180,10 +183,11 @@ test('free analysis access and Export consent stay distinct from a new report re
     const analysis = privacy.match(/<h2 id="session-analysis">[\s\S]*?(?=<h2)/)?.[0];
     const purchases = terms.match(/<h2>3\. Purchases and Subscriptions<\/h2>[\s\S]*?(?=<h2)/)?.[0];
 
-    assert.match(analysis, /same agreement applies to a free analysis if you’re eligible/);
-    assert.match(analysis, /join FC Clubs Plus through <strong>Export Session Data<\/strong>.*before checkout unless you’ve already accepted it/);
+    for (const section of [analysis, terms]) {
+        assert.match(section, /through <strong>Export Session Data<\/strong> and export files without agreeing to AI analysis/);
+        assert.doesNotMatch(section, /agreement before checkout|accept.*before.*exporting a file/i);
+    }
     assert.match(analysis, /Joining through Export or exporting a file does not request an analysis or send match data to OpenAI/);
-    assert.match(analysis, /Existing Plus members can export a file on their device without agreeing to AI analysis/);
     assert.match(purchases, /Where offered on iPhone and iPad, eligible customers can try one Session Analysis free without subscribing/);
     for (const section of [analysis, purchases]) {
         assert.match(section, /may lose access to your free analysis if you reinstall the app or change devices/);
