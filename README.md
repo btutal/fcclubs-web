@@ -1,22 +1,22 @@
 # FC Clubs Companion - Marketing Website
 
-## Session Analysis privacy and Plus terms preparation — 1 December 2026
+## Session Analysis privacy and Plus terms — 21 December 2026
 
-The optional Session Analysis disclosure now names the actual squad-player
-display names and performance/history data sent through FC Clubs to OpenAI,
-one account/service/disclosure-version agreement, and saved-report versus
-diagnostic-input retention. Terms distinguish monthly Plus from one-time
-Pro Stats, per-platform billing/cancellation, and free saved-analysis reopening.
-The deletion guidance now separates ordinary telemetry requests from the explicit
-verified iOS request for server report bodies and diagnostic inputs. It states
-that used complimentary benefits, accounting/request/receipt/security records
-remain, while device/private iCloud copies, other accounts and provider backups
-need separate scope. Preparing support email is not erasure. No claim is made
-that active-server deletion purges every copy.
-No final Plus price or Android Plus availability is announced. This is local
-preparation on `codex/27.1.0-session-analysis`, not a website deployment. The
-[22 November privacy preparation record](docs/SESSION_ANALYSIS_PRIVACY_2026_11_22.md)
-remains dated evidence of the earlier two-agreement proposal.
+The [privacy policy](privacy.html#session-analysis) and [terms](terms.html)
+describe the choice before each free or paid analysis on iPhone and iPad.
+The service keeps an account record for the disclosure version. Export
+checkout and file exports are independent of the analysis agreement.
+FC Clubs receives in-game names, sends temporarily labeled data to OpenAI,
+and restores names in the report. Earlier requests could contain names.
+The disclosures cover model improvement and training, the possibility of
+recognition from match data, and the distinction between FC Clubs retention
+and provider records.
+
+Publish these changes with the updated service and in-app agreement. Keep
+the seven-day delivery window, separate review and troubleshooting periods,
+earlier recovery terms and verified deletion process in sync with the service.
+The [22 November preparation record](docs/SESSION_ANALYSIS_PRIVACY_2026_11_22.md)
+documents an earlier proposal.
 
 ## 27.0.6 announcement — 8 November 2026
 
