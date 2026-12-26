@@ -221,7 +221,7 @@ test('iOS crash reporting explains queued uploads, opt-out timing and optional A
     assert.doesNotMatch(policy, /Disabling a feature stops new related submissions/);
 });
 
-test('first-generation notification consent covers both uses with independent controls on each device', async () => {
+test('a first analysis offers two notification choices with independent controls on each device', async () => {
     const policy = await read('privacy.html');
     const terms = await read('terms.html');
     const section = policy.match(/<h2 id="notifications">[\s\S]*?(?=<h2)/)?.[0];
@@ -233,14 +233,23 @@ test('first-generation notification consent covers both uses with independent co
     assert.match(section, /only for that request/);
     assert.match(section, /alert does not mean your device has downloaded it/);
     assert.match(section, /does not include report text, club names or player names/);
-    assert.match(section, /Notify me[\s\S]*allowing notifications in iOS turns on both report alerts and occasional release announcements on this device/);
+    assert.match(section, /Notify me[\s\S]*allowing notifications in iOS turns on both types shown in the prompt for this device/);
     assert.match(section, /Not now[\s\S]*continue without either/);
     assert.match(section, /turn each type on or off independently/);
     assert.match(section, /report alerts only[\s\S]*updating the app keeps announcements off/);
-    assert.doesNotMatch(section, /opt in separately|report alerts and earlier test preferences never enroll/i);
+    assert.match(section, /News &amp; Updates[\s\S]*One switch covers occasional news about Clubs Stats, new features and app releases/);
+    assert.match(section, /do not include commercial offers/);
+    assert.match(section, /Tap news to open the app\. Tap a release alert for a newer version to open the app’s App Store page/);
+    assert.match(section, /TestFlight previews stay in the app/);
+    assert.match(section, /Announcements[\s\S]*covered app releases only[\s\S]*still covers releases only[\s\S]*turn <strong>News &amp; Updates<\/strong> off and back on/);
+    assert.doesNotMatch(section, /Tap an announcement to open|report alerts and occasional release announcements/);
+    assert.match(terms, /report alerts and <strong>News &amp; Updates<\/strong> independently on each device/);
+    assert.match(terms, /excludes commercial offers[\s\S]*releases only unless you choose to add news/);
     assert.match(section, /TestFlight[\s\S]*App Store/);
     assert.match(section, /encrypted[\s\S]*same app installation ID[\s\S]*30 days/);
-    assert.match(section, /turn off Announcements[\s\S]*offline/i);
+    assert.match(section, /turn off <strong>News &amp; Updates<\/strong>[\s\S]*server confirms[\s\S]*offline/i);
+    assert.match(section, /limited opt-out record expires after 30 days/);
+    assert.match(section, /delivery status by installation and announcement[\s\S]*Scheduled cleanup[\s\S]*delivery records once they are 90 days old/);
     assert.match(section, /90 days[\s\S]*whether you open/);
     assert.match(section, /href="#data-deletion"/);
 });
@@ -255,7 +264,7 @@ test('report deletion requires verified explicit support intent and distinguishe
     assert.match(deletion, /On iOS versions with Session Analysis deletion support/);
     assert.match(deletion, /<strong>Include Session Analyses<\/strong>/);
     assert.match(deletion, /delete installation data includes announcement registrations and delivery records/);
-    assert.match(deletion, /Turn off <a href="#notifications">Announcements<\/a> before requesting deletion/);
+    assert.match(deletion, /Turn off <a href="#notifications">News &amp; Updates<\/a> \(called Announcements in earlier versions\) before requesting deletion/);
     assert.match(deletion, /server-held report bodies and diagnostic inputs.*remaining download and review copies, even if delivery has ended/);
     assert.match(deletion, /first verifies your existing report access/);
     assert.match(deletion, /emailed account name or report ID alone does not establish ownership/);
