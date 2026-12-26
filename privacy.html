@@ -100,12 +100,18 @@
         <li>With <strong>Share Analytics</strong> on, Firebase Analytics and FC Clubs telemetry may process app and device versions, language or region settings, selected preferences, random app-specific identifiers, feature use, purchase or entitlement state, selected club, in-game player name, match context, and sync outcomes or timing.</li>
         <li>With <strong>Crash Reporting</strong> on, Firebase Crashlytics may process crash details, the state of the app, device and operating system information, and installation IDs from Firebase and Crashlytics. If you also enable Share Analytics, crash reports may include recent actions in the app that led up to the crash.</li>
       </ul>
+      <p>On iPhone and iPad, newer versions with <strong>Share Analytics</strong> turned on can tell FC Clubs which clubs and player profiles you’ve saved as favorites and whether Plus is active. We separate test purchases from live purchases. These observations and the following optional measurements are linked to your app installation.</p>
+      <ul>
+        <li><strong>Match updates.</strong> While you use the app, we may sample when a refresh runs and whether it fails, finds no matches or returns newer results. A quiet day alone does not tell us that a service failed.</li>
+        <li><strong>Player estimates.</strong> To estimate how many different players appear in recorded FC27 matches, your device creates daily summaries. It can send summaries for the previous seven complete days (UTC). A day counts only if it includes at least five matches and 50 distinct players on one game platform. Your device changes how it groups player IDs each Monday (UTC). The summaries contain no player names, account numbers or team rosters.</li>
+      </ul>
+      <p>Scheduled cleanup removes refresh samples older than seven days and player summaries outside the seven-day window. Removal can take longer if cleanup is delayed.</p>
       <p>On iPhone and iPad, changes to Crash Reporting take full effect the next time you launch the app. Crashlytics can keep reports on your device while sharing is off. If you turn sharing on, it may send reports still waiting on your device. When you turn sharing off, the app asks Crashlytics to delete unsent reports. An upload already underway may still finish.</p>
       <p>Firebase Analytics may derive a broad region from a masked IP address. FC Clubs does not request GPS or precise location for analytics.</p>
       <p>Current Android builds do not request the Android Advertising ID (AAID), and the iOS app does not request Apple’s Identifier for Advertisers (IDFA). Some older Android builds may still contain an SDK-contributed AAID permission; when Share Analytics was enabled, Firebase Analytics may have used it for measurement. FC Clubs has never used AAID or IDFA to serve ads.</p>
 
       <h2 id="debug-access">Optional Debug Access on iPhone and iPad</h2>
-      <p>Where available, open <strong>Settings &gt; Feedback &amp; Support &gt; Debug Access</strong> to see and copy your Firebase installation ID. You can share just this ID privately with support to request debug access.</p>
+      <p>To request debug access, you can copy just your Firebase installation ID and share it privately with support.</p>
       <p>Choose <strong>Review device details</strong> to see an optional snapshot before copying it. It includes the ID, device model, app version and build, game edition, capture time and Plus status. It can also include saved club and player names, game platforms and Pro Stats access. The app does not send this snapshot automatically. Support receives it only if you share it.</p>
 
       <h2 id="website-analytics">Website Analytics</h2>
