@@ -73,6 +73,28 @@ test('Studio 149 attribution is consistent and keeps FC Clubs support separate',
     assert.match(productFacts, /https:\/\/studio149\.dev\/impressum\.html/);
 });
 
+test('support links and issue forms separate private help from public reports', async () => {
+    for (const page of [...marketingPages, 'status.html']) {
+        const html = await read(page);
+        const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+        assert.match(footer, /href="mailto:support@fcclubs\.app">Email Support Privately<\/a>/, page);
+        for (const link of footer.matchAll(/<a [^>]*\/issues\/new[^>]*>([^<]*)<\/a>/g)) {
+            assert.match(link[1], /Public/, page);
+        }
+    }
+
+    const status = await read('status.html');
+    const help = status.match(/<dt>Need help\?<\/dt>\s*<dd>([\s\S]*?)<\/dd>/)?.[1];
+    assert.match(help, /mailto:support@fcclubs\.app.*report a bug publicly on GitHub/);
+    assert.match(help, /Never post logs, IDs or device snapshots/);
+    for (const template of ['bug_report', 'feature_request']) {
+        const form = await read(`.github/ISSUE_TEMPLATE/${template}.yml`);
+        assert.match(form, /body:\s+- type: markdown[\s\S]*This issue is public.*Never post logs, IDs, device snapshots/);
+        assert.match(form, /mailto:support@fcclubs\.app/);
+        assert.doesNotMatch(form, /Screenshots \/ Logs/);
+    }
+});
+
 test('analytics loader keeps advertising signals denied', async () => {
     const source = await read('src/analytics-consent.js');
 
@@ -125,8 +147,8 @@ test('debug access distinguishes sharing an ID from sending optional device deta
     const policy = await read('privacy.html');
     const section = policy.match(/<h2 id="debug-access">[\s\S]*?(?=<h2)/)?.[0];
     assert.ok(section);
-    assert.match(section, /Settings &gt; Feedback &amp; Support &gt; Debug Access/);
-    assert.match(section, /Firebase installation ID.*share just this ID privately with support/);
+    assert.doesNotMatch(section, /Feedback (?:&amp;|&) Support.*Debug Access/i);
+    assert.match(section, /copy just your Firebase installation ID and share it privately with support/);
     assert.match(section, /Review device details.*optional snapshot before copying/);
     assert.match(section, /device model, app version and build, game edition, capture time and Plus status/);
     assert.match(section, /saved club and player names, game platforms and Pro Stats access/);
@@ -222,6 +244,17 @@ test('export, device access and support explain which identifiers each recipient
     assert.match(analysis, /leaves out the analysis text and player names[\s\S]*only if you send it.*email address and any reference or excerpt/);
 });
 
+test('optional app analytics explains installation links, coverage and scheduled cleanup', async () => {
+    const policy = await read('privacy.html');
+    const analytics = policy.match(/<h2 id="app-analytics">[\s\S]*?(?=<h2)/)?.[0];
+    assert.match(analytics, /Share Analytics.*clubs and player profiles.*favorites.*Plus is active.*linked to your app installation/);
+    assert.match(analytics, /While you use the app.*sample.*fails, finds no matches or returns newer results/);
+    assert.match(analytics, /your device creates daily summaries.*previous seven complete days/);
+    assert.match(analytics, /at least five matches and 50 distinct players on one game platform/);
+    assert.match(analytics, /each Monday \(UTC\).*no player names, account numbers or team rosters/);
+    assert.match(analytics, /Scheduled cleanup removes refresh samples older than seven days.*player summaries.*cleanup is delayed/);
+});
+
 test('iOS crash reporting explains queued uploads, opt-out timing and optional Analytics context', async () => {
     const policy = await read('privacy.html');
     const section = policy.match(/<h2 id="app-analytics">[\s\S]*?(?=<h2)/)?.[0];
@@ -306,6 +339,7 @@ test('Plus terms separate monthly platform billing, saved access and one-time Pr
     assert.match(purchases, /same platform’s store account/);
     assert.match(purchases, /App Store purchase does not grant Google Play access, or vice versa/);
     assert.match(purchases, /Where offered, FC Clubs Plus is a personal monthly subscription[\s\S]*across your clubs, without a monthly session count limit/);
+    assert.match(purchases, /one analysis in English per eligible completed FC27 session and session data exports/);
     assert.match(purchases, /renews automatically each month until cancelled through the store that bills you/);
     assert.match(purchases, /href="https:\/\/support\.apple\.com\/en-us\/118428"/);
     assert.match(purchases, /Google Play subscription, where offered,[\s\S]*href="https:\/\/support\.google\.com\/googleplay\/answer\/7018481\?hl=en"/);

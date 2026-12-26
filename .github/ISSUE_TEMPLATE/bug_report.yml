@@ -2,6 +2,12 @@ name: Bug Report
 description: Report an issue
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Never post logs, IDs, device snapshots or personal details here.
+        For private help, email [support@fcclubs.app](mailto:support@fcclubs.app).
+
   - type: textarea
     id: what-happened
     attributes:
@@ -22,4 +28,5 @@ body:
   - type: textarea
     id: screenshots
     attributes:
-      label: Screenshots / Logs (Optional)
+      label: Screenshots (Optional)
+      description: Hide any names, IDs and other personal details before attaching a screenshot.

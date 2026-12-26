@@ -2,6 +2,12 @@ name: Feature Request
 description: Suggest an idea
 labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Never post logs, IDs, device snapshots or personal details here.
+        For private help, email [support@fcclubs.app](mailto:support@fcclubs.app).
+
   - type: textarea
     id: idea
     attributes:
