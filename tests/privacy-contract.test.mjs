@@ -116,8 +116,21 @@ test('privacy policy states the real data scope without operational internals', 
     assert.match(privacyPolicy, /id="data-deletion"/);
     assert.match(privacyPolicy, /Settings &gt; Privacy &gt; Privacy &amp; Data/);
     assert.match(privacyPolicy, /mailto:support@fcclubs\.app/);
-    assert.match(privacyPolicy, /not displayed in Settings/);
+    assert.doesNotMatch(privacyPolicy, /not displayed in Settings/);
+    assert.match(privacyPolicy, /references are not advertising IDs.*review them in the draft before sending/);
     assert.match(privacyPolicy, /Send the in-app request before uninstalling/i);
+});
+
+test('debug access distinguishes sharing an ID from sending optional device details', async () => {
+    const policy = await read('privacy.html');
+    const section = policy.match(/<h2 id="debug-access">[\s\S]*?(?=<h2)/)?.[0];
+    assert.ok(section);
+    assert.match(section, /Settings &gt; Feedback &amp; Support &gt; Debug Access/);
+    assert.match(section, /Firebase installation ID.*share just this ID privately with support/);
+    assert.match(section, /Review device details.*optional snapshot before copying/);
+    assert.match(section, /device model, app version and build, game edition, capture time and Plus status/);
+    assert.match(section, /saved club and player names, game platforms and Pro Stats access/);
+    assert.match(section, /does not send this snapshot automatically.*only if you share it/);
 });
 
 test('Session Analysis distinguishes each new choice from the agreement record, names and input retention', async () => {
